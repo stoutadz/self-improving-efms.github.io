@@ -9,15 +9,52 @@ This project focuses on two key research concepts:
 
 ---
 
-## 2. Engineering Environment (The "Docker-First" Approach)
-Due to the high dependency of `jaxlib` on underlying CUDA/compilation environments, this project uses a **containerized deployment scheme** to ensure high reproducibility across different hardware architectures.
+## 2. Installation
 
-### Quick Start
+### Option 1: Local Installation
+
+#### Prerequisites
+- Python 3.9 or higher
+- [uv](https://github.com/astral-sh/uv) (recommended)
+- CUDA-compatible GPU (optional, for faster training)
+
+
+### Option 2: Docker Installation (Recommended for Reproducibility)
+
+Due to the high dependency of `jaxlib` on underlying CUDA/compilation environments, Docker provides the most reliable way to ensure consistent behavior across different hardware architectures.
+
+#### Prerequisites
+- [Docker](https://docs.docker.com/get-docker/) installed on your system
+#### Dockerfile
+
+```dockerfile
+FROM python:3.10-slim
+
+ENV MUJOCO_GL=osmesa
+ENV PYTHONDONTWRITEBYTECODE=1
+
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-dev libosmesa6-dev libglew-dev \
+    mesa-utils patchelf gcc git \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+
+WORKDIR /app
+COPY pyproject.toml .
+
+RUN rm -f uv.lock && uv sync
+
+EXPOSE 8888
+
+CMD ["uv", "run", "jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''"]
+```
+
+#### Quick Start
 1. **Build Environment**:
    ```bash
    docker build -t efms-jax .
    docker run -it --rm -p 8888:8888 -v "$(pwd)":/app efms-jax
-
 ---
 
 ## 3. Technical Troubleshooting & Environment Configuration
