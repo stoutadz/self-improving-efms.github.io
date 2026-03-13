@@ -1,0 +1,48 @@
+# 环境配置
+env:
+  bounds_x: [-1.0, 1.0]
+  bounds_y: [-1.0, 1.0]
+  success_radius: 0.15
+  physics_substeps: 10
+
+# 数据生成配置
+data:
+  num_episodes: 10000
+  num_waypoints_per_episode: 5
+  episode_len_discard_thresh: 10
+  train_ratio: 0.9
+
+# 模型配置
+model:
+  layer_sizes: [256, 256, 256]
+  action_dim: 2
+  num_distance_bins: 50
+  min_act_scale: 0.01
+
+# 距离转换器配置
+distance:
+  min_distance: 0.0
+  max_distance: 140.0
+  num_bins: 50
+
+# 训练配置
+training:
+  # 通用
+  global_minibatch_size: 256
+  num_minibatches: 128
+  learning_rate: 0.0003
+  global_norm_clip: 1.0
+
+  # 阶段1
+  stage1_num_steps: 32768
+
+  # 阶段2
+  stage2_global_batch_size: 2048
+  stage2_num_steps: 2048
+  gamma: 0.9
+
+# 可视化配置
+visualization:
+  fps: 10
+  dpi: 200
+  render_height_inches: 5
