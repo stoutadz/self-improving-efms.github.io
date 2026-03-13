@@ -1,0 +1,26 @@
+[project]
+name = "self-improving-efms"
+version = "0.1.0"
+description = "Docker-based reproduction for self-improving-efms"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+
+dependencies = [
+    "jax==0.4.19",
+    "jaxlib==0.4.19",
+    "dm-haiku==0.0.12",
+    "optax==0.1.7",
+    "scipy==1.10.1",
+    "tensorflow==2.15.0",
+    "tensorflow-probability==0.23.0",
+    "dm-control",
+    "mujoco",
+    "mediapy",
+    "moviepy",
+    "matplotlib",
+    "numpy<2.0.0",
+    "jupyter",
+]
+
+[tool.uv]
+index-url = "https://mirrors.aliyun.com/pypi/simple/"
