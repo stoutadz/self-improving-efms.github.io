@@ -25,19 +25,6 @@ This is a reinforcement learning algorithm that learns to predict the time-to-su
 - Python 3.9 or higher
 - [uv](https://github.com/astral-sh/uv) (recommended) 
 
-#### Setup with uv
-
-```bash
-# Clone the repository
-git clone <your-repository-url>
-cd pointmass-timer
-
-# Install dependencies and project
-uv pip install -e .
-
-# For development dependencies
-uv pip install -e ".[dev]"
-```
 
 ### Option 2: Docker Installation (Recommended for Mac Intel)
 
